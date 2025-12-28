@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Indah</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fce4ec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    width: 85%;
+    max-width: 400px;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    z-index: 10;
+}
+
+.slide {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    color: #d81b60;
+    font-size: 24px;
+}
+
+p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.img-container {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 12px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #d81b60;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* BALLOON */
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 40px;
+    height: 55px;
+    background: #ff80ab;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: float 7s infinite ease-in;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 19px;
+    width: 2px;
+    height: 20px;
+    background: #999;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="balloon" style="left:10%; animation-delay:0s;"></div>
+<div class="balloon" style="left:40%; animation-delay:2s;"></div>
+<div class="balloon" style="left:70%; animation-delay:4s;"></div>
+
+<div class="container">
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="slide1">
+    <div class="img-container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2ZkN2ZkZmFjNDU4YzJmNTZmZWI4OWQ3NjM0OTI0Y2Y0YzAzMzRkNyZjdD1n/ASd0Ukj0y3qMM/giphy.gif">
+    </div>
+    <h1>Halo Indah ✨</h1>
+    <button onclick="nextSlide(2)">Klik di sini</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="slide2">
+    <div class="img-container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmE1ZTYxYzY4NTEzNjY4OWRjOTU1ZjY2M2MzNzQ1NTBjZmFlZmRkNSZjdD1n/111ebonMs90YLu/giphy.gif">
+    </div>
+    <h1>Selamat ya 🥳</h1>
+    <p>Kamu berhasil jadi juara 1 <b>Best Trainee</b></p>
+    <button onclick="nextSlide(3)">Lanjut</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="slide3">
+    <div class="img-container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXZ3bHZhOXU2N2l5eTlyZTFkb3ZlM3c3Y3B5b3ZtZWc4dHB6ZWVhNiZjdD1n/l0MYt5jPR6QX5pnqM/giphy.gif">
+    </div>
+    <h1>Proud of You ❤️</h1>
+    <p>Terima kasih sudah berjuang selama PKL. Kamu kuat dan luar biasa.</p>
+    <button onclick="nextSlide(4)">Lanjut</button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="slide4">
+    <div class="img-container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG1hZ2p0MWFzY2xraWx4ajR6dWw2bmdzMXl6bW5xZm82ZWFnbnI0eSZjdD1n/26BRv0ThflsHCqDrG/giphy.gif">
+    </div>
+    <h1>Keren Banget ⭐</h1>
+    <p>Jangan ragu sama diri kamu. Terus melangkah ya ✨</p>
+</div>
+
+</div>
+
+<script>
+function nextSlide(n) {
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+    document.getElementById('slide' + n).classList.add('active');
+}
+</script>
+
+</body>
+</html>
